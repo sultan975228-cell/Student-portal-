@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWADHESH PRATAP SINGH UNIVERSITY REWA - Student Verification Portal</title>
+    <!-- Standard & Error-Free Tailwind CSS Link -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans antialiased text-slate-800">
+
+    <!-- Top Header Banner -->
+    <header class="bg-[#1e40af] text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white p-1 rounded-full w-12 h-12 flex items-center justify-center text-xl">
+                    🏛️
+                </div>
+                <div>
+                    <h1 class="text-sm md:text-base font-bold tracking-wider uppercase">AWADHESH PRATAP SINGH UNIVERSITY REWA</h1>
+                    <p class="text-xs text-blue-200">Student & Thesis Verification Portal</p>
+                </div>
+            </div>
+            <span class="text-xs font-semibold bg-blue-700/50 px-3 py-1 rounded text-blue-100">Official Portal</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-xl mx-auto px-4 py-8">
+        
+        <!-- Search Panel -->
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 mb-6 text-center">
+            <span class="inline-flex items-center bg-blue-50 text-blue-600 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                ✨ Instant Thesis Verification
+            </span>
+            <h2 class="text-2xl font-bold text-slate-900 mb-1">Verify Student</h2>
+            <p class="text-xs text-slate-500 mb-6">Enter the student's roll number to instantly verify their academic credentials and botany thesis.</p>
+            
+            <div class="space-y-3">
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                        <i class="fa-regular fa-id-card"></i>
+                    </span>
+                    <input type="text" id="rollInput" placeholder="Enter Roll Number (e.g., 25430077)" 
+                        class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-900 font-medium" />
+                </div>
+                <button onclick="checkStudent()" 
+                    class="w-full bg-[#2563eb] text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition duration-150 flex items-center justify-center space-x-2 cursor-pointer shadow-md">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    <span>Verify Student</span>
+                </button>
+            </div>
+            <p id="errorBox" class="text-red-500 text-xs font-semibold mt-3 hidden"></p>
+        </div>
+
+        <!-- Verification Results Box -->
+        <div id="resultBox" class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden hidden">
+            <div class="bg-[#16a34a] text-white px-5 py-2.5 flex justify-between items-center">
+                <div class="flex items-center space-x-2 text-xs font-bold tracking-wide">
+                    <i class="fa-regular fa-circle-check text-sm"></i>
+                    <span>VERIFIED RECORD</span>
+                </div>
+                <span class="bg-white text-[#16a34a] text-[10px] font-black px-2 py-0.5 rounded shadow-sm">VERIFIED</span>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <!-- Profile Image -->
+                <div class="flex justify-center">
+                    <div class="w-32 h-40 rounded-xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100 flex items-center justify-center">
+                        <img id="stPhoto" src="" alt="Student Profile" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400';" />
+                    </div>
+                </div>
+
+                <!-- Student Header -->
+                <div class="text-center">
+                    <h3 id="stName" class="text-xl font-extrabold text-slate-950 tracking-tight uppercase"></h3>
+                    <p id="stSubHeader" class="text-xs font-medium text-blue-600 mt-1"></p>
+                </div>
+
+                <!-- Info Cards Section -->
+                <div class="border-t border-slate-100 pt-4 space-y-3.5 text-xs">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-blue-600 mt-0.5"><i class="fa-regular fa-id-card text-sm"></i></span>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Roll Number</p>
+                            <p id="stRoll" class="text-slate-900 font-bold mt-0.5"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <span class="text-blue-600 mt-0.5"><i class="fa-solid fa-book-open text-sm"></i></span>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Course & Subject</p>
+                            <p id="stCourse" class="text-slate-900 font-bold mt-0.5"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <span class="text-blue-600 mt-0.5"><i class="fa-solid fa-user-tie text-sm"></i></span>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Guide Name</p>
+                            <p id="stGuide" class="text-slate-900 font-bold mt-0.5 text-blue-800"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <span class="text-blue-600 mt-0.5"><i class="fa-solid fa-building-columns text-sm"></i></span>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">College / University</p>
+                            <p id="stCollege" class="text-slate-900 font-bold mt-0.5"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <span class="text-blue-600 mt-0.5"><i class="fa-regular fa-circle-check text-sm"></i></span>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Status</p>
+                            <p class="text-[#16a34a] font-bold mt-0.5">VERIFIED</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thesis Link -->
+                <div class="border-t border-slate-100 pt-4 flex items-center justify-between text-xs">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-regular fa-file-pdf text-red-500 text-lg"></i>
+                        <span class="font-bold text-slate-700">Official Thesis Document</span>
+                    </div>
+                    <a id="stDownload" href="#" target="_blank" class="inline-flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold px-3 py-2 rounded-lg border border-blue-200 transition">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download PDF</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Students Local Database -->
+    <script>
+        const commonCollege = "Sanjay Gandhi Smriti Govt. PG College, Autonomous, Sidhi (M.P.)";
+        const commonCourse = "M.Sc. I Year (PG) - Botany";
+        const defaultPhoto = "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400"; 
+
+        const studentsDatabase = {
+            "25430004": {
+                name: "ALPANA PATEL", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1WODAv6mrVNm_xpKFn1rGV1hVl8H-jAe4/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1stjNvh4b6kpZdNgOE8d2GLybFYwKtiCY/view?usp=drivesdk"
+            },
+            "25430010": {
+                name: "ANJALI DWIVEDI", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1G6jL-RFc-CQ_PaowaSmlXndToOtLuU0p/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1L4EBoRReLcC1f-ISDin_SbycNGcgil50/view?usp=drivesdk"
+            },
+            "25430016": {
+                name: "ARADHNA KUSHWAHA", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1CsUYTYvKpdo7mtV2lXhoQn5CmU5mHwQR/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1xhFlQqQPa6e_EHaDfhX3zRrZfMxu9iws/view?usp=drivesdk"
+            },
+            "25430020": {
+                name: "BANDANA MISHRA", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1dbqHygaD5K_FlD5HoOS7hXr9fRe4tALx/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1ypdNcBNkmqH9skszO8UOtcOdSPwyg2jc/view?usp=drivesdk"
+            },
+            "25430012": {
+                name: "ANJALI TIWARI", course: commonCourse, college: commonCollege, guide: "Dr. I P PRAJAPATI",
+                photo: "https://drive.google.com/file/d/1AA2SmID2XsFHtuNigDobFx65rGi1S3Dh/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1oqqSEqC3xewX38aBXr9AYMdh9_MHx7CH/view?usp=drivesdk"
+            },
+            "25430023": {
+                name: "DEVIKA SINGH", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1Q2Cq7N3uYFQ6g3qebGAFg1sjyHCIdecn/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1pvJlYPnwiDQGKDrULpzakapZ3lj0Rral/view?usp=drivesdk"
+            },
+            "25430028": {
+                name: "JYOTI YADAV", course: commonCourse, college: commonCollege, guide: "Dr. I P PRAJAPATI",
+                photo: "https://drive.google.com/file/d/1dYpkv7GT92oLRlZwW6YxN37QtV9xx168/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1Jp6l9YpZgyAiVpZ8FYHHIfYxCZuRnSCy/view?usp=drivesdk"
+            },
+            "25430040": {
+                name: "KHUSHI TIWARI", course: commonCourse, college: commonCollege, guide: "Dr. I P PRAJAPATI",
+                photo: "https://drive.google.com/file/d/1qZ5wQnT9-JqXznRbnwfOzg1CZxg3yZ4D/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1sobW6q4u84v9LbLnK_FK8AXO7moQ592u/view?usp=drivesdk"
+            },
+            "25430045": {
+                name: "MANISHA MISHRA", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1edTDvjKv7QSwqOOHb0r4f9gxCz9trS-1/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1MvCZHBFZ3KTMO1Bd0bvfD0LQQ7VQANsQ/view?usp=drivesdk"
+            },
+            "25430052": {
+                name: "NISHA SAKET", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1xqOlo5fvz-o4cnMGbj4W5DAWVYPhSES9/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1RwEyKOPtsGmz0uQVVe-oMXfLyS7wBCWc/view?usp=drivesdk"
+            },
+            "25430061": {
+                name: "PRANJAL PANDEY", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/13pmqLXUbVOXPL2aJLTduKhnQN2l47QTF/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/146OEWzb3m2DhejdGbBzatLkJLowxXQ4k/view?usp=drivesdk"
+            },
+            "25430065": {
+                name: "PRITU TIWARI", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1F_TpNTkV21N7Tt8J0CGjJ0c75hmvRrpz/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1BwGYA8IOa079hCrDLsTDAufvZZ7NvMVw/view?usp=drivesdk"
+            },
+            "25430073": {
+                name: "RAJSARVESHVARI DUBEDEY", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1_ss6vSHztftI7r5jrGU99MVx8-fJ6OCH/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1kTBky-i0vN_9D2T46yYZ9fCDzZ1adYry/view?usp=drivesdk"
+            },
+            "25430076": {
+                name: "RASHMI GUPTA", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/12bUtLl9zPT-EeKIPgKU7pZuCtdvtx0Bc/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1e3kMk6CxFud9Uu-_ae-Ej1RxjMvbv-aQ/view?usp=drivesdk"
+            },
+            "25430078": {
+                name: "REENA PRAJAPATI", course: commonCourse, college: commonCollege, guide: "Dr. I P PRAJAPATI",
+                photo: "https://drive.google.com/file/d/1mAcmMjih_KTPpRaWUEmkvbTgYSXsmNJA/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1SF9pFk66ndh9LcFytdbfwRDkaYcK9Zav/view?usp=drivesdk"
+            },
+            "25430083": {
+                name: "RIYA SAKET", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1dZ7BCUBeUoJuwrIjUWvw63HMcZpdcrdg/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1SwHaNGbivmGjdTJxpareJpYdTdb85zNa/view?usp=drivesdk"
+            },
+            "25430088": {
+                name: "SANDHYA DWIVEDI", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: "https://drive.google.com/file/d/1fBs1gSIY69YSJPPZiJ8PYBXf8IWeFhhi/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1IGvoVYy-Kdb2xey3d31ClgF2FEDXxWA0/view?usp=drivesdk"
+            },
+            "25430099": {
+                name: "SHIVANI GUPTA", course: commonCourse, college: commonCollege, guide: "RAKESH SINGH CHAUHAN",
+                photo: defaultPhoto, 
+                pdf: "https://drive.google.com/file/d/19ZvKELB0Bi0pv6hgLIX4dQZTBKaETAmB/view?usp=drivesdk"
+            },
+            "25430104": {
+                name: "SUBHASINI PANDEY", course: commonCourse, college: commonCollege, guide: "Dr. I P PRAJAPATI",
+                photo: "https://drive.google.com/file/d/1RLpXNRukjkvdTh8Va0-DEXvfmlh9GylI/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1LwYAF3iM-8I9Ln6X7ODIoQVoRNgI_ex7/view?usp=drivesdk"
+            },
+            "25430092": {
+                name: "SEEMA JAYSWAL", course: commonCourse, college: commonCollege, guide: "Dr. I P PRAJAPATI",
+                photo: "https://drive.google.com/file/d/1RlVBmHLVHqxz6mE6VG2RUkg264EWHvGi/view?usp=drivesdk",
+                pdf: "https://drive.google.com/file/d/1S9725F0FPjhbcd6YOdDvhqBhg23rWO9R/view?usp=drivesdk"
+            },
+            "25430077": {
+                name: "RESHMI PANDEY", course: commonCourse, college: commonCollege, guide: "Dr. DIWAKAR SINGH",
+                photo: defaultPhoto, 
+                pdf: "https://drive.google.com/file/d/1F-oeIlTRm29FCdW0_cPe2UAdbwL4oFne/view?usp=drivesdk"
+            }
+        };
+
+        // Function to safely convert Google Drive Links into direct viewable Image Links
+        function getDirectDriveImg(url) {
+            if (url.includes('drive.google.com')) {
+                let id = '';
+                if (url.includes('id=')) {
+                    id = url.split('id=')[1].split('&')[0];
+                } else if (url.includes('/d/')) {
+                    id = url.split('/d/')[1].split('/')[0];
+                }
+                if (id) {
+                    return `https://drive.google.com/uc?export=view&id=${id}`;
+                }
+            }
+            return url;
+        }
+
+        function checkStudent() {
+            const inputVal = document.getElementById('rollInput').value.trim();
+            const resultBox = document.getElementById('resultBox');
+            const errorBox = document.getElementById('errorBox');
+
+            if(inputVal === "") {
+                errorBox.innerText = "⚠️ Please enter a roll number.";
+                errorBox.classList.remove('hidden');
+                resultBox.classList.add('hidden');
+                return;
+            }
+
+            const data = studentsDatabase[inputVal];
+
+            if(data) {
+                errorBox.classList.add('hidden');
+                
+                // Converting to direct link before displaying
+                document.getElementById('stPhoto').src = getDirectDriveImg(data.photo);
+                
+                document.getElementById('stName').innerText = data.name;
+                document.getElementById('stSubHeader').innerText = `Student of ${data.college}`;
+                document.getElementById('stRoll').innerText = inputVal;
+                document.getElementById('stCourse').innerText = data.course;
+                document.getElementById('stGuide').innerText = data.guide;
+                document.getElementById('stCollege').innerText = data.college;
+                document.getElementById('stDownload').href = data.pdf;
+                
+                resultBox.classList.remove('hidden');
+            } else {
+                errorBox.innerText = "❌ Record not found! Please check the roll number.";
+                errorBox.classList.remove('hidden');
+                resultBox.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
